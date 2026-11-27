@@ -1,0 +1,47 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <fieldset [disabled]="disabled()">
+    <legend>Додати абонемент</legend>
+
+    <label for="name">Назва абонемента</label>
+    <input id="name" type="text" formControlName="name" aria-describedby="name-help">
+    <small id="name-help">Унікальна назва, від 2 до 100 символів без урахування крайових пробілів.</small>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p role="alert">Вкажіть коректну назву абонемента (2–100 символів).</p>
+    }
+
+    <label for="trainingType">Вид тренувань</label>
+    <input id="trainingType" type="text" formControlName="trainingType" aria-describedby="type-help">
+    <small id="type-help">Наприклад: Тренажерний зал, Групові заняття, Басейн.</small>
+    @if (form.controls.trainingType.touched && form.controls.trainingType.invalid) {
+      <p role="alert">Вкажіть вид тренувань (2–100 символів).</p>
+    }
+
+    <label for="durationDays">Тривалість, днів</label>
+    <input id="durationDays" type="number" formControlName="durationDays" min="1" max="365" step="1" aria-describedby="duration-help">
+    <small id="duration-help">Ціле число від 1 до 365 днів.</small>
+    @if (form.controls.durationDays.touched && form.controls.durationDays.invalid) {
+      <p role="alert">Вкажіть цілу тривалість від 1 до 365 днів.</p>
+    }
+
+    <label for="visitLimit">Ліміт відвідувань</label>
+    <input id="visitLimit" type="number" formControlName="visitLimit" min="1" max="200" step="1" aria-describedby="visits-help">
+    <small id="visits-help">Ціле число від 1 до 200 (безлімітні абонементи не застосовуються).</small>
+    @if (form.controls.visitLimit.touched && form.controls.visitLimit.invalid) {
+      <p role="alert">Вкажіть цілий ліміт відвідувань від 1 до 200.</p>
+    }
+
+    <label for="price">Ціна, грн</label>
+    <input id="price" type="number" formControlName="price" min="1" max="100000" step="0.01" aria-describedby="price-help">
+    <small id="price-help">Від 1 до 100 000 грн, не більше двох знаків після коми.</small>
+    @if (form.controls.price.touched && form.controls.price.invalid) {
+      <p role="alert">Вкажіть ціну від 1 до 100 000 грн (до 2 знаків після коми).</p>
+    }
+
+    <label class="checkbox-row">
+      <input type="checkbox" formControlName="isActive">
+      <span>Активний абонемент</span>
+    </label>
+
+    <button type="submit">Зберегти</button>
+  </fieldset>
+</form>

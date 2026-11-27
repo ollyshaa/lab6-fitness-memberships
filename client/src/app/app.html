@@ -1,0 +1,87 @@
+<main>
+  <header>
+    <p class="eyebrow">ЛАБОРАТОРНА РОБОТА №6 — ВАРІАНТ 3</p>
+    <h1>Фітнес-клуб: абонементи</h1>
+    <p>Керування каталогом абонементів (Angular + ASP.NET Core)</p>
+  </header>
+
+  <app-membership-form
+    [disabled]="pending()"
+    [resetToken]="resetToken()"
+    (saved)="add($event)"
+  />
+
+  <section class="tools" aria-label="Пошук, фільтрація та сортування">
+    <label for="search">Пошук за назвою</label>
+    <input
+      id="search"
+      type="search"
+      #searchInput
+      [value]="query()"
+      (input)="query.set(searchInput.value)"
+    >
+
+    <label for="statusFilter">Статус абонемента</label>
+    <select
+      id="statusFilter"
+      #statusSelect
+      [value]="activeFilter()"
+      (change)="onFilterChange(statusSelect.value)"
+    >
+      <option value="all">Усі абонементи</option>
+      <option value="active">Лише активні</option>
+      <option value="inactive">Лише неактивні</option>
+    </select>
+
+    <label class="checkbox-row">
+      <input
+        type="checkbox"
+        #sortCheckbox
+        [checked]="sortByPriceAsc()"
+        (change)="sortByPriceAsc.set(sortCheckbox.checked)"
+      >
+      <span>Сортувати за ціною (від дешевших до дорожчих)</span>
+    </label>
+
+    <button type="button" (click)="load()" [disabled]="pending()">
+      Оновити список
+    </button>
+  </section>
+
+  @if (loading()) {
+    <p role="status">Завантаження…</p>
+  }
+  @if (pending() && !loading()) {
+    <p role="status">Виконується запит…</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  @if (message()) {
+    <p role="status">{{ message() }}</p>
+  }
+
+  <p class="summary" aria-live="polite">
+    Видимих абонементів: {{ visible().length }}.
+    Середня ціна:
+    @if (averagePrice() !== null) {
+      {{ formatMoney(averagePrice()!) }} грн.
+    } @else {
+      Немає даних.
+    }
+  </p>
+
+  @if (!loading() && !error() && visible().length === 0) {
+    <p>Немає даних за поточними умовами.</p>
+  }
+
+  <div class="catalog">
+    @for (item of visible(); track item.id) {
+      <app-membership-item
+        [membership]="item"
+        [disabled]="pending()"
+        (removed)="remove($event)"
+      />
+    }
+  </div>
+</main>
